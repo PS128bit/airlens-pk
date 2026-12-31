@@ -9,6 +9,10 @@ import pandas as pd
 import requests
 
 BASE = "https://openaq-data-archive.s3.amazonaws.com/"
+# One shared session keeps connections open, which is much faster for thousands of small files.
+SESSION = requests.Session()
+SESSION.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=32))
+
 XML_NAMESPACE = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 
 
@@ -16,7 +20,7 @@ def get(url, params=None, attempts=4):
     """GET with retries, waiting 1, 2, 4... seconds. A 4xx other than 429 fails at once."""
     for attempt in range(attempts):
         try:
-            response = requests.get(url, params=params, timeout=30)
+            response = SESSION.get(url, params=params, timeout=30)
             if response.status_code != 429 and response.status_code < 500:
                 response.raise_for_status()
                 return response

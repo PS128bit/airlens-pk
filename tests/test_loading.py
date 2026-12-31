@@ -45,7 +45,7 @@ def test_get_retries_then_gives_up(monkeypatch):
         calls.append(1)
         raise requests.ConnectionError("down")
 
-    monkeypatch.setattr(archive.requests, "get", refuse)
+    monkeypatch.setattr(archive.SESSION, "get", refuse)
     monkeypatch.setattr(archive.time, "sleep", lambda seconds: None)
     with pytest.raises(requests.ConnectionError):
         archive.get("https://example.com", attempts=3)
