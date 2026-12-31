@@ -22,8 +22,45 @@ section > p, .lead { color: var(--soft); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-header { padding-top: 20px; }
-header .wrap:first-child { position: relative; z-index: 1; }
+.days { padding-top: clamp(48px, 6vw, 84px); }
+.days > .wrap:first-child { position: relative; z-index: 1; }
+.days h2 { font-size: clamp(30px, 4vw, 52px); max-width: 40ch; }
+
+.pov { position: relative; height: 100svh; min-height: 660px; max-height: 1200px; overflow: hidden; background: linear-gradient(#8d8472, #b9a27c 62%, #5b4a38); }
+.pov canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s, filter .5s; }
+.pov canvas.ready { opacity: 1; }
+.pov canvas.ready.blind { opacity: .16; filter: grayscale(1) blur(8px); }
+.pov:has(.blind) { background: var(--bg); }
+.pov::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--bg), transparent 9%), radial-gradient(120% 90% at 0% 100%, rgb(16 11 20 / .78), transparent 62%), radial-gradient(90% 80% at 100% 100%, rgb(16 11 20 / .5), transparent 62%), linear-gradient(180deg, rgb(16 11 20 / .34), transparent 16%); }
+.over { position: relative; z-index: 1; height: 100%; display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; align-items: end; padding-block: 20px 44px; pointer-events: none; }
+.over > * { pointer-events: auto; }
+.over .bar { grid-column: 1 / -1; align-self: start; margin: 0; }
+.over fieldset { background: rgb(21 15 38 / .62); }
+.scene-text { max-width: 600px; pointer-events: none; }
+.scene-text p { margin-top: 8px; }
+.scene-text .far { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; font-weight: 500; margin-top: 12px; }
+.far b { font-weight: 800; }
+.scene-text .small { font-size: 14px; color: #ddd3e6; }
+
+.wheel { position: relative; width: clamp(300px, 34vw, 400px); aspect-ratio: 1; }
+.wheel { user-select: none; }
+.wheel svg { width: 100%; height: 100%; touch-action: none; cursor: grab; border-radius: 50%; filter: drop-shadow(0 10px 28px rgb(0 0 0 / .45)); }
+.wheel svg:active { cursor: grabbing; }
+.wheel svg:focus-visible { outline-offset: -2px; }
+.slot path { fill: rgb(21 15 38 / .74); }
+.slot:hover path { fill: rgb(49 38 82 / .86); }
+.slot text { fill: var(--ink); font-size: 17px; font-weight: 600; pointer-events: none; }
+.slot.chosen > path:first-child { fill: var(--ink); }
+.slot.chosen text { fill: var(--bg); font-weight: 800; }
+.slot .mark { fill: var(--soft); }
+.slot .none { stroke: var(--soft); stroke-width: 2.5; }
+.slot.closed { opacity: .38; }
+.hub { position: absolute; inset: 29%; border-radius: 50%; display: grid; grid-template-columns: 1fr auto 1fr; place-items: center; align-content: center; background: rgb(21 15 38 / .82); }
+.hub strong { font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hub span { grid-column: 1 / -1; font-size: 14px; line-height: 1.2; color: var(--soft); }
+.hub b { font-size: 19px; color: var(--ink); }
+.hub button { padding: 0; width: 44px; background: none; font-size: 27px; }
+.hub button:disabled { opacity: .3; cursor: default; }
 .stage { position: relative; height: clamp(400px, calc(100svh - 350px), 820px); margin-top: -28px; overflow: hidden; }
 .stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .stage canvas:active { cursor: grabbing; }
@@ -123,6 +160,14 @@ footer p { margin-top: 28px; }
 @media (max-width: 1000px) {
   .deck { grid-template-columns: minmax(0, 1fr) auto; }
   .slider { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .pov { min-height: 760px; }
+  .over { grid-template: auto auto 1fr / minmax(0, 1fr); padding-bottom: 36px; }
+  .scene-text { align-self: start; margin-top: 22px; }
+  .scene-text h1 { font-size: 30px; }
+  .wheel { justify-self: center; width: min(100%, 330px); }
+  .pov::after { background: linear-gradient(0deg, var(--bg), transparent 12%), linear-gradient(180deg, rgb(16 11 20 / .78), rgb(16 11 20 / .5) 34%, transparent 56%); }
 }
 @media (max-width: 600px) {
   .stage { height: 350px; }
