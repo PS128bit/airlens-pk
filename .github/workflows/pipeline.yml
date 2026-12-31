@@ -11,6 +11,8 @@ permissions:
 
 concurrency:
   group: pipeline-${{ github.ref }}
+  # A new push makes the old pull request run pointless. Daily runs are never cut short.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   run:
