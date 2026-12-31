@@ -5,6 +5,7 @@ import { allDays, CITIES, type City, cityComparison, days, formatDate, keyFigure
 import { Calendar } from "./Calendar";
 import { Compare } from "./Compare";
 import { Rings } from "./Rings";
+import { Rooftop } from "./Rooftop";
 import { Spiral } from "./Spiral";
 import { Spread } from "./Spread";
 import { Table } from "./Table";
@@ -26,8 +27,7 @@ export function Dashboard() {
 
   return (
     <>
-      <header>
-        <div className="wrap">
+      <Rooftop city={city}>
           <div className="bar">
             <span className="name">AirLens PK</span>
             <fieldset>
@@ -40,14 +40,18 @@ export function Dashboard() {
               ))}
             </fieldset>
           </div>
-          <h1>{city}’s air, day by day, since 2019</h1>
+      </Rooftop>
+
+      <section className="days">
+        <div className="wrap">
+          <h2>{city}’s air, day by day, since 2019</h2>
           <p className="lead">
             {flat ? "Each stripe below is one day of PM2.5, the fine dust that reaches deep into the lungs."
               : "Each column is one day of PM2.5, the fine dust that reaches deep into the lungs. A year is one turn, so every winter rises on the same side. Drag to spin it."}
           </p>
         </div>
         {!flat && <Spiral city={city} onUnsupported={goFlat} />}
-      </header>
+      </section>
 
       <main>
         <section className="wrap figures" aria-label="Key figures">
