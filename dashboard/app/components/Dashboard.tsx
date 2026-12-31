@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { allDays, CITIES, type City, cityComparison, days, formatDate, keyFigures, MONTHS, season, seasonName, usableByYear } from "../lib/air";
 import { Calendar } from "./Calendar";
 import { Compare } from "./Compare";
+import { Making } from "./Making";
 import { Rings } from "./Rings";
 import { Rooftop } from "./Rooftop";
 import { Spiral } from "./Spiral";
@@ -103,6 +104,8 @@ export function Dashboard() {
           <Table columns={["Month", "Lahore", "Islamabad", "Shared days"]}
             rows={compare.map((r) => [r.month, r.Lahore, r.Islamabad, r.days])} />
         </section>
+
+        <Making />
       </main>
 
       <footer>

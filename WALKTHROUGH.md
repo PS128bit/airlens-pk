@@ -54,6 +54,7 @@ Six SQL files, one question each, with the answers in `RESULTS.md`. Start with `
 - `app/lib/air.ts` works out every number quoted in the text, so the words stay true when the data changes.
 - `Rooftop.tsx` and `app/lib/pov.ts` draw the opening view from a rooftop. `app/lib/town.ts` builds the two towns from simple shapes, the same way every time. `MonthWheel.tsx` is the dial: it turns the pointer's angle into a month and takes the shorter way round, so December leads into January of the next year.
 - `Spiral.tsx` and `app/lib/scene.ts` draw the 3D view with Three.js. Time winds outwards, one turn a year, so all the winters line up on one side. `app/lib/spiral.ts` holds the maths that turns a day into a place, and a place back into a day when you point at it.
+- `Making.tsx` and `app/lib/flow.ts` tell the story of the pipeline at the end of the page. Each speck stands for the same number of readings, and `export.py` counts how many are left after each step, so the picture follows the real data.
 - `Calendar.tsx` draws one stripe per day. On a phone a day would be thinner than a pixel, so it draws weeks instead.
 - `Spread.tsx` breaks its line at missing days. Joining across a gap would invent data.
 

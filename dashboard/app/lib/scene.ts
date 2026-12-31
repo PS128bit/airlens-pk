@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { MONTHS } from "./air";
-import { RAMP } from "./scale";
+import { glsl, RAMP_GLSL } from "./ramp";
 import { angleOf, dayAt, FIRST, HEIGHT_PER_UNIT, INNER, place, radiusOf, SPACING, YEAR } from "./spiral";
 
 export type View = "side" | "above";
@@ -15,20 +15,6 @@ export type Hooks = {
 const BACKGROUND = "#150f26";
 const DUST = 1400;
 const PLAY_SECONDS = 9;
-
-// Colours a height by the PM2.5 it stands for, so the top of a column has that day's colour.
-const RAMP_GLSL = `
-  vec3 ramp(float v) {
-    vec3 c = vec3(${glsl(RAMP[0][1])});
-    ${RAMP.slice(1).map(([to, colour], i) =>
-      `c = mix(c, vec3(${glsl(colour)}), smoothstep(${RAMP[i][0].toFixed(1)}, ${to.toFixed(1)}, v));`).join("\n    ")}
-    return c;
-  }`;
-
-function glsl(hex: string) {
-  const n = parseInt(hex.slice(1), 16);
-  return [n >> 16, (n >> 8) & 255, n & 255].map((c) => (c / 255).toFixed(4)).join(", ");
-}
 
 /** The spiral of days. `values` has one number per day from FIRST, or NaN when nothing was usable. */
 export function createScene(canvas: HTMLCanvasElement, values: Float32Array, calm: boolean, hooks: Hooks) {
