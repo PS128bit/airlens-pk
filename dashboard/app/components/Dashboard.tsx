@@ -1,9 +1,11 @@
 "use client";
 import { group, max, mean } from "d3-array";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { allDays, CITIES, type City, cityComparison, days, formatDate, keyFigures, MONTHS, season, seasonName, usableByYear } from "../lib/air";
 import { Calendar } from "./Calendar";
 import { Compare } from "./Compare";
+import { Rings } from "./Rings";
+import { Spiral } from "./Spiral";
 import { Spread } from "./Spread";
 import { Table } from "./Table";
 
@@ -11,6 +13,8 @@ const round = (v: number | undefined) => Math.round(v ?? 0);
 
 export function Dashboard() {
   const [city, setCity] = useState<City>("Lahore");
+  const [flat, setFlat] = useState(false); // no 3D support on this device
+  const goFlat = useCallback(() => setFlat(true), []);
   const f = keyFigures(city);
   const years = usableByYear(city);
   const seasons = [...group(allDays(city).filter((d) => d.date >= "2019-07-01"), (d) => season(d.date).start)];
@@ -36,15 +40,13 @@ export function Dashboard() {
               ))}
             </fieldset>
           </div>
-          <h1>How much can we trust {city}’s smog numbers?</h1>
+          <h1>{city}’s air, day by day, since 2019</h1>
           <p className="lead">
-            Every stripe is one day of PM2.5, the fine dust that reaches deep into the lungs, or one week on a small screen. The heavy bands every winter are the smog.
-            The gaps are days when no monitor gave a usable reading.
+            {flat ? "Each stripe below is one day of PM2.5, the fine dust that reaches deep into the lungs."
+              : "Each column is one day of PM2.5, the fine dust that reaches deep into the lungs. A year is one turn, so every winter rises on the same side. Drag to spin it."}
           </p>
-          <Calendar city={city} />
-          <Table columns={["July to June", "Usable days", "Average", "Worst day"]}
-            rows={seasons.map(([s, d]) => [seasonName(s), d.length, round(mean(d, (v) => v.pm25)), max(d, (v) => v.pm25) ?? 0])} />
         </div>
+        {!flat && <Spiral city={city} onUnsupported={goFlat} />}
       </header>
 
       <main>
@@ -55,20 +57,23 @@ export function Dashboard() {
         </section>
 
         <section className="wrap">
+          <h2>The same days laid flat show what is missing</h2>
+          <p>
+            One stripe is one day, or one week on a small screen. The bright bands every winter are the smog, and the gaps are
+            days when no monitor gave a usable reading.
+          </p>
+          <Calendar city={city} />
+          <Table columns={["July to June", "Usable days", "Average", "Worst day"]}
+            rows={seasons.map(([s, d]) => [seasonName(s), d.length, round(mean(d, (v) => v.pm25)), max(d, (v) => v.pm25) ?? 0])} />
+        </section>
+
+        <section className="wrap">
           <h2>In {f.worstYear.year}, the US monitor gave a usable reading on only {f.worstYear.percent}% of days</h2>
           <p>
             It wrote −999 whenever a measurement was missing. Averaging the file without removing those would make the air look
             far cleaner than it was. Here a day counts only if it has at least 18 valid hours.
           </p>
-          <ul className="bars">
-            {years.map((y) => (
-              <li key={y.year}>
-                <span>{y.year}</span>
-                <span className="track"><i style={{ width: `${y.percent}%` }} /></span>
-                <span className="amount">{y.percent}%<small> {y.count} of {y.total} days</small></span>
-              </li>
-            ))}
-          </ul>
+          <Rings years={years} />
         </section>
 
         <section className="wrap">

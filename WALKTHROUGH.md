@@ -52,10 +52,17 @@ Five SQL files, one question each, with the answers in `RESULTS.md`. Start with 
 `export.py` writes one small JSON file with the finished daily numbers. The page is built from that file, so it needs no server or database.
 
 - `app/lib/air.ts` works out every number quoted in the text, so the words stay true when the data changes.
+- `Spiral.tsx` and `app/lib/scene.ts` draw the 3D view with Three.js. Time winds outwards, one turn a year, so all the winters line up on one side. `app/lib/spiral.ts` holds the maths that turns a day into a place, and a place back into a day when you point at it.
 - `Calendar.tsx` draws one stripe per day. On a phone a day would be thinner than a pixel, so it draws weeks instead.
 - `Spread.tsx` breaks its line at missing days. Joining across a gap would invent data.
 
-D3 does the maths (scales and shapes) and React draws the result.
+For the flat charts, D3 does the maths (scales and shapes) and React draws the result.
+
+All 2,700 columns are one shape drawn many times in a single call (instancing), with the height set on the graphics card by a small shader. Drawing 2,700 separate objects would be much slower.
+
+The colours get lighter as the air gets worse, and a height always has the same colour as its number. If a device has no 3D support, or the reader has asked for less motion, the page falls back to flat charts or a still scene.
+
+**Could you be asked:** what is the weakness of a 3D chart? Tall columns hide the ones behind, and depth makes heights hard to compare. That is why the same days are also drawn flat below, and why the slider reads out exact values.
 
 **Could you be asked:** why show the gaps so clearly? They are the finding. Hiding them would make the record look better than it is.
 
