@@ -1,0 +1,57 @@
+# How the code works
+
+Read this next to the code, in this order. Each part ends with a question an interviewer could ask.
+
+## 1. Choosing monitors: `airlens/select_monitors.py`
+
+`candidate_monitors.csv` lists every PM2.5 monitor found near the two cities. The script keeps the ones with a long, mostly complete record. Some sites are listed twice under different IDs, so it sorts by record length and skips a monitor whose twin is already kept.
+
+**Could you be asked:** why not use every monitor? Because one site counted twice pulls the city's number towards that site, and a monitor with 10 days of data cannot show a trend.
+
+## 2. Loading history: `airlens/archive.py` and `airlens/load.py`
+
+`archive.py` knows how to talk to the archive: list the files, download one, and retry if the network fails. `load.py` decides what to download. It compares the available files with the ones already stored and fetches only the difference, plus the last 7 days again in case they grew.
+
+Values are saved exactly as published, including the bad ones. If a cleaning rule turns out wrong, it can be changed without downloading anything again.
+
+**Could you be asked:** what happens if you run it twice? Nothing changes. That property is called *idempotence*, and it makes a daily job safe to repeat after a failure.
+
+## 3. Weather: `airlens/weather.py`
+
+It asks Open-Meteo for one year at a time and skips finished years. It also stops if the reply is not in Pakistan time, because a five-hour shift would quietly ruin any comparison with the readings.
+
+## 4. Cleaning: `warehouse/models/staging/stg_readings.sql`
+
+Every reading gets a verdict in the `quality` column. Nothing is deleted, so bad data can be counted.
+
+- **Missing placeholder:** the US monitors write -999 when they have no reading.
+- **Stuck sensor:** the same value for 12 hours in a row. The `runs` step finds these with two `row_number()` calls. Both go up by one each hour, so their difference stays the same until the value changes. This is known as the *gaps and islands* pattern.
+- **Day:** a timestamp marks the end of its hour, so midnight belongs to the day before.
+
+**Could you be asked:** what does a window function do that `GROUP BY` cannot? It calculates across rows and still keeps every row.
+
+## 5. Daily tables: `warehouse/models/marts/`
+
+- `monitor_daily`: one row per monitor and day. A day is usable with at least 18 valid hours.
+- `city_daily`: one row per city, source and day. It uses the median, so one faulty monitor cannot move the whole city.
+
+The US monitors and the community monitors are never mixed. They are different instruments in different places, so a jump between them could come from the equipment and not the air.
+
+## 6. Data tests: `warehouse/models/schema.yml` and `warehouse/tests/`
+
+Each file in `warehouse/tests/` is a query for rows that should not exist. If it finds any, the run fails. `source_format_is_unchanged.sql` matters most: it stops the run if OpenAQ changes units or time zone.
+
+## 7. Questions: `analysis/`
+
+Five SQL files, one question each, with the answers in `RESULTS.md`. Start with `2_worst_weeks.sql`, which uses a CTE, a 7-day window and `QUALIFY` together.
+
+**Could you be asked:** why `RANGE BETWEEN INTERVAL 6 DAYS` and not `ROWS BETWEEN 6 PRECEDING`? Days are missing. `ROWS` would reach back past the gap and call 10 days a week.
+
+## 8. The daily run: `.github/workflows/pipeline.yml`
+
+GitHub runs everything each morning at 08:17 Pakistan time and saves the new results. If any step or data test fails, the run stops and GitHub emails you.
+
+Two safety choices are worth knowing:
+
+- **Exact versions:** each `uses:` line names one exact commit of a GitHub action, so nobody can change what runs by moving a version tag.
+- **Least access:** the job that runs the pipeline can only read the repository. A separate small job saves the results, and it never runs for a pull request.

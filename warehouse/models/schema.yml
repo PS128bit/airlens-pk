@@ -1,0 +1,35 @@
+version: 2
+
+seeds:
+  - name: monitors
+    description: The monitors in use. Written by airlens/select_monitors.py.
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+      - name: source_group
+        data_tests:
+          - accepted_values:
+              arguments: {values: [us_diplomatic, community]}
+
+models:
+  - name: stg_readings
+    description: One row per monitor and hour, with a quality verdict.
+    columns:
+      - name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('monitors'), field: location_id}
+      - name: quality
+        data_tests:
+          - accepted_values:
+              arguments: {values: [valid, missing placeholder, negative, too high, stuck sensor]}
+  - name: monitor_daily
+    description: One row per monitor and day.
+  - name: city_daily
+    description: One row per city, source group and day. Only usable monitor-days count.
+    columns:
+      - name: pm25
+        data_tests: [not_null]
+  - name: weather_daily
+    description: One row per city and complete day.

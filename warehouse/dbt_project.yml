@@ -1,0 +1,25 @@
+name: airlens
+version: "1.0"
+config-version: 2
+profile: airlens
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+
+models:
+  airlens:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  # A day counts only with at least this many valid hours out of 24.
+  min_valid_hours: 18
+  # Readings above this are treated as sensor faults, in µg/m³.
+  max_plausible_pm25: 1500
+  # The same value this many hours in a row means a stuck sensor.
+  stuck_hours: 12
+
+flags:
+  send_anonymous_usage_stats: false
