@@ -2,7 +2,7 @@
 
 Daily PM2.5 pipeline for Lahore and Islamabad, with checks on how reliable each reading is.
 
-**Status:** the pipeline works. The dashboard is next.
+**Status:** the pipeline and dashboard work. The weather study and forecast are next.
 
 ## The question
 
@@ -16,7 +16,8 @@ How much can we trust the smog numbers? The US diplomatic monitors in both citie
 2. **Clean:** dbt and DuckDB label every reading as valid or not, and keep the bad ones for counting.
 3. **Test:** data tests stop the run if something looks wrong.
 4. **Answer:** SQL queries answer five questions.
-5. **Repeat:** GitHub Actions runs it all every day.
+5. **Show:** a Next.js and D3 dashboard in `dashboard/`.
+6. **Repeat:** GitHub Actions runs it all every day.
 
 ## Run it (Windows)
 
@@ -29,6 +30,15 @@ python -m airlens.load
 python -m airlens.weather
 dbt build --project-dir warehouse --profiles-dir warehouse
 python -m airlens.report
+python -m airlens.export
+```
+
+To open the dashboard at http://localhost:3000 (needs Node.js):
+
+```
+cd dashboard
+npm install
+npm run dev
 ```
 
 The first load downloads several years of files and can take a while. Later runs fetch only what is new.
