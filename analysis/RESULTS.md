@@ -2,7 +2,7 @@
 
 Written by `python -m airlens.report`. PM2.5 is in µg/m³.
 
-Readings from 2019-05-23 to 2026-12-27.
+Readings from 2019-05-23 to 2026-12-28.
 
 ## How much of each source can we use?
 
@@ -16,7 +16,7 @@ Readings from 2019-05-23 to 2026-12-27.
 | Islamabad | us_diplomatic | 2024 | 6857 | 94.0 | 346 | 0 | 66 |
 | Islamabad | community | 2025 | 46958 | 100.0 | 0 | 0 | 0 |
 | Islamabad | us_diplomatic | 2025 | 1505 | 97.8 | 33 | 0 | 0 |
-| Islamabad | community | 2026 | 91126 | 100.0 | 0 | 0 | 0 |
+| Islamabad | community | 2026 | 91196 | 100.0 | 0 | 0 | 0 |
 | Lahore | us_diplomatic | 2019 | 5269 | 96.2 | 198 | 0 | 0 |
 | Lahore | us_diplomatic | 2020 | 8388 | 96.9 | 259 | 0 | 1 |
 | Lahore | us_diplomatic | 2021 | 7679 | 75.5 | 1716 | 0 | 168 |
@@ -25,7 +25,7 @@ Readings from 2019-05-23 to 2026-12-27.
 | Lahore | us_diplomatic | 2024 | 8348 | 79.0 | 1574 | 120 | 55 |
 | Lahore | community | 2025 | 71759 | 100.0 | 0 | 0 | 0 |
 | Lahore | us_diplomatic | 2025 | 1505 | 75.2 | 373 | 0 | 0 |
-| Lahore | community | 2026 | 307425 | 100.0 | 0 | 17 | 0 |
+| Lahore | community | 2026 | 307963 | 100.0 | 0 | 17 | 0 |
 
 [Query](1_usable_readings.sql)
 
@@ -71,7 +71,7 @@ Readings from 2019-05-23 to 2026-12-27.
 | community | 9 | 60 | 57 | 39 | 1.5 |
 | community | 10 | 62 | 127 | 55 | 2.3 |
 | community | 11 | 59 | 211 | 109 | 1.9 |
-| community | 12 | 58 | 200 | 139 | 1.4 |
+| community | 12 | 59 | 200 | 138 | 1.5 |
 | us_diplomatic | 1 | 104 | 204 | 86 | 2.4 |
 | us_diplomatic | 2 | 49 | 112 | 67 | 1.7 |
 | us_diplomatic | 3 | 43 | 79 | 34 | 2.4 |
@@ -96,14 +96,14 @@ Readings from 2019-05-23 to 2026-12-27.
 | Islamabad | us_diplomatic | 2021 | 40 | 97 | 221 | 100 | 8 |
 | Islamabad | us_diplomatic | 2024 | 92 | 101 | 226 | 100 | 9 |
 | Islamabad | community | 2025 | 91 | 136 | 235 | 100 | 38 |
-| Islamabad | community | 2026 | 57 | 98 | 190 | 100 | 11 |
+| Islamabad | community | 2026 | 58 | 98 | 190 | 100 | 10 |
 | Lahore | us_diplomatic | 2019 | 92 | 212 | 471 | 100 | 68 |
 | Lahore | us_diplomatic | 2020 | 83 | 224 | 441 | 100 | 81 |
 | Lahore | us_diplomatic | 2021 | 50 | 270 | 510 | 100 | 84 |
 | Lahore | us_diplomatic | 2023 | 86 | 269 | 488 | 100 | 94 |
 | Lahore | us_diplomatic | 2024 | 91 | 265 | 630 | 100 | 90 |
 | Lahore | community | 2025 | 91 | 199 | 310 | 100 | 80 |
-| Lahore | community | 2026 | 57 | 193 | 337 | 100 | 77 |
+| Lahore | community | 2026 | 58 | 193 | 337 | 100 | 78 |
 
 [Query](4_smog_seasons.sql)
 
@@ -112,8 +112,44 @@ Readings from 2019-05-23 to 2026-12-27.
 | city | period | days | average_monitors | typical_pm25 | highest_vs_lowest_monitor |
 | --- | --- | --- | --- | --- | --- |
 | Islamabad | rest of year | 426 | 10.1 | 37 | 1.7 |
-| Islamabad | smog season | 142 | 9.2 | 115 | 1.9 |
+| Islamabad | smog season | 143 | 9.2 | 114 | 1.9 |
 | Lahore | rest of year | 428 | 26.7 | 53 | 2.8 |
-| Lahore | smog season | 148 | 27.7 | 202 | 3.0 |
+| Lahore | smog season | 149 | 27.7 | 202 | 3.0 |
 
 [Query](5_monitor_agreement.sql)
+
+## In the smog months (October to February), what is PM2.5 like on dry, rainy, calm and windy days?
+
+| city | source_group | days | rainy_days | dry | rainy | calm | windy |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Islamabad | community | 236 | 37 | 91 | 69 | 121 | 78 |
+| Islamabad | us_diplomatic | 532 | 96 | 70 | 50 | 88 | 57 |
+| Lahore | community | 236 | 28 | 176 | 94 | 207 | 123 |
+| Lahore | us_diplomatic | 685 | 71 | 200 | 134 | 260 | 138 |
+
+[Query](6_weather_days.sql)
+
+## Within the same smog month, how much does PM2.5 differ when the weather changes?
+
+| city | source_group | days | change | pm25_percent | likely_range |
+| --- | --- | --- | --- | --- | --- |
+| Islamabad | community | 236 | wind 5 km/h faster | -31% | -38% to -23% |
+| Islamabad | community | 236 | 1 mm of rain or more | -4% | -16% to +10% |
+| Islamabad | community | 236 | 5 °C warmer | -5% | -18% to +9% |
+| Islamabad | community | 236 | humidity 10 points higher | -2% | -8% to +4% |
+| Islamabad | us_diplomatic | 532 | wind 5 km/h faster | -22% | -27% to -17% |
+| Islamabad | us_diplomatic | 532 | 1 mm of rain or more | -18% | -26% to -10% |
+| Islamabad | us_diplomatic | 532 | 5 °C warmer | -6% | -15% to +4% |
+| Islamabad | us_diplomatic | 532 | humidity 10 points higher | -6% | -9% to -2% |
+| Lahore | community | 236 | wind 5 km/h faster | -42% | -51% to -32% |
+| Lahore | community | 236 | 1 mm of rain or more | -12% | -27% to +8% |
+| Lahore | community | 236 | 5 °C warmer | +11% | -4% to +29% |
+| Lahore | community | 236 | humidity 10 points higher | +5% | -4% to +16% |
+| Lahore | us_diplomatic | 685 | wind 5 km/h faster | -24% | -36% to -10% |
+| Lahore | us_diplomatic | 685 | 1 mm of rain or more | -20% | -30% to -9% |
+| Lahore | us_diplomatic | 685 | 5 °C warmer | +15% | -7% to +42% |
+| Lahore | us_diplomatic | 685 | humidity 10 points higher | +3% | -4% to +10% |
+
+Share of the day-to-day swings that goes with these four: Islamabad community: 25%, Islamabad us_diplomatic: 20%, Lahore community: 31%, Lahore us_diplomatic: 10%.
+
+[Code](../airlens/weather_effect.py)
