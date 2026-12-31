@@ -50,3 +50,8 @@ Five SQL files, one question each, with the answers in `RESULTS.md`. Start with 
 ## 8. The daily run: `.github/workflows/pipeline.yml`
 
 GitHub runs everything each morning at 08:17 Pakistan time and saves the new results. If any step or data test fails, the run stops and GitHub emails you.
+
+Two safety choices are worth knowing:
+
+- **Exact versions:** each `uses:` line names one exact commit of a GitHub action, so nobody can change what runs by moving a version tag.
+- **Least access:** the job that runs the pipeline can only read the repository. A separate small job saves the results, and it never runs for a pull request.
