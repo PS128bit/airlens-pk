@@ -4,6 +4,7 @@ import { scaleLinear } from "d3-scale";
 import { area, line } from "d3-shape";
 import { useMemo, useState } from "react";
 import { type City, dayNumber, days, formatDate, fromDayNumber, MONTHS, WHO_DAILY } from "../lib/air";
+import { RAMP } from "../lib/scale";
 import { Tip } from "./Tip";
 import { useWidth } from "./useWidth";
 
@@ -49,6 +50,12 @@ export function Spread({ city }: { city: City }) {
             const px = e.clientX - e.currentTarget.getBoundingClientRect().left;
             setAt(Math.min(Math.max(Math.round(x.invert(px)), 0), slots.length - 1));
           }}>
+          <defs>
+            {/* Colour follows the level, as in the 3D view */}
+            <linearGradient id="levels" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y(0)} y2={y(RAMP[RAMP.length - 1][0])}>
+              {RAMP.map(([v, c]) => <stop key={v} offset={v / RAMP[RAMP.length - 1][0]} stopColor={c} />)}
+            </linearGradient>
+          </defs>
           {y.ticks(5).map((t) => (
             <g key={t}>
               <line x1={M.left} x2={width - M.right} y1={y(t)} y2={y(t)} className="grid" />
@@ -60,7 +67,7 @@ export function Spread({ city }: { city: City }) {
               {MONTHS[Number(slots[i].date.slice(5, 7)) - 1]} {slots[i].date.slice(2, 4)}
             </text>
           ))}
-          <path d={band(slots) ?? ""} className="band-fill" />
+          <path d={band(slots) ?? ""} className="band-fill" fill="url(#levels)" />
           <path d={middle(slots) ?? ""} className="median" />
           <line x1={M.left} x2={width - M.right} y1={y(WHO_DAILY)} y2={y(WHO_DAILY)} className="who" />
           {at !== null && <line x1={x(at)} x2={x(at)} y1={M.top} y2={HEIGHT - M.bottom} className="cross" />}
