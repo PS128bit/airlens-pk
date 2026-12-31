@@ -91,3 +91,15 @@ What is left goes into a regression, which estimates the effect of wind, rain, t
 - **The test:** it makes up data with effects we already know and checks that the code finds them.
 
 **Could you be asked:** does this prove wind clears the smog? No. It fits that idea, but things we did not measure, such as how low the warm air layer sits, change along with the wind. The weather is also one modelled point per city, not a reading at each monitor.
+
+## 11. The forecast test: `airlens/forecast.py`
+
+It predicts the next day's PM2.5 from what was known the evening before: today's level, the change since yesterday, the last week's average, today's weather and the time of year. The model is a regression with a small penalty (ridge), which keeps the weights sensible when there is little data.
+
+- **Fair testing:** each month is predicted by a model that has only seen earlier months. Mixing the days at random would let it learn from Tuesday and Thursday to "predict" Wednesday, and the score would look far too good.
+- **The simple guess:** every score is compared with "tomorrow will be the same as today". A model that cannot beat that is not worth having.
+- **Gaps:** the days sit on a full calendar first, so "yesterday" is never the day before a gap.
+
+The result is modest, and in one case the model loses. Leaving that row in is the point: the test was fixed before looking at the results, and nothing was tuned afterwards to improve them.
+
+**Could you be asked:** how would you improve it? Use a real weather forecast for tomorrow in place of today's weather, since wind is the strongest effect found in section 10. Then collect more winters.

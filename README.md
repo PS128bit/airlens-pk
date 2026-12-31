@@ -2,7 +2,7 @@
 
 Daily PM2.5 pipeline for Lahore and Islamabad, with checks on how reliable each reading is.
 
-**Status:** the pipeline, dashboard and weather study work. A forecast is next.
+**Status:** the pipeline, dashboard, weather study and forecast test all work.
 
 ## The question
 
@@ -18,12 +18,18 @@ Rain goes with about 20% less in the longer US record. In the community record t
 
 Wind, rain, temperature and humidity together go with only 10 to 31% of the day-to-day swings. This is a pattern, not proof of cause.
 
+## Can today predict tomorrow?
+
+Only slightly better than guessing that tomorrow will be the same as today. Tested on past days it had never seen, the model's average miss was 5 to 11% smaller than that guess in seven of eight comparisons. In the eighth, Islamabad's community monitors in the smog months, it was 13% worse, with little more than one earlier winter to learn from.
+
+Smog lingers, so "same as today" is hard to beat. This is a test on past days and not a live forecast, because readings and weather reach their archives several days late.
+
 ## How it fits together
 
 1. **Load:** Python copies hourly readings from the OpenAQ archive and weather from Open-Meteo.
 2. **Clean:** dbt and DuckDB label every reading as valid or not, and keep the bad ones for counting.
 3. **Test:** data tests stop the run if something looks wrong.
-4. **Answer:** SQL queries answer five questions.
+4. **Answer:** six SQL queries, a weather study and a forecast test answer eight questions.
 5. **Show:** a Next.js dashboard with Three.js and D3 in `dashboard/`.
 6. **Repeat:** GitHub Actions runs it all every day.
 
