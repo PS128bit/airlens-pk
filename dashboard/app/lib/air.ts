@@ -90,3 +90,27 @@ export function cityComparison() {
     };
   });
 }
+
+export type Month = { index: number; year: number; month: number; pm25: number; days: number };
+export const ENOUGH_DAYS = 5; // fewer usable days cannot speak for a month
+
+/** The typical (median) day of each month, numbered so that neighbouring months are 1 apart. */
+export function monthlyLevels(city: City) {
+  const byMonth = new Map<number, Day[]>();
+  for (const d of allDays(city)) {
+    const index = Number(d.date.slice(0, 4)) * 12 + Number(d.date.slice(5, 7)) - 1;
+    byMonth.set(index, [...(byMonth.get(index) ?? []), d]);
+  }
+  return new Map<number, Month>([...byMonth].filter(([, list]) => list.length >= ENOUGH_DAYS).map(([index, list]) => [index, {
+    index, year: Math.floor(index / 12), month: index % 12, days: list.length,
+    pm25: Math.round(median(list, (d) => d.pm25) ?? 0),
+  }]));
+}
+
+// How strongly smog blocks light. Dry PM2.5 blocks about 5 m² per gram (https://pmc.ncbi.nlm.nih.gov/articles/PMC9861879/),
+// and damp winter air swells the particles, which adds roughly 40%.
+export const BLOCKING = 7; // m² per gram
+/** Light lost per metre at this many µg/m³. */
+export const hazePerMetre = (pm25: number) => pm25 * 1e-6 * BLOCKING;
+/** The distance at which only 5% of a dark object's contrast is left: the standard definition of visibility. */
+export const visibilityKm = (pm25: number) => 3 / hazePerMetre(pm25) / 1000;

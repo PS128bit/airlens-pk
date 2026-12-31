@@ -52,11 +52,16 @@ Six SQL files, one question each, with the answers in `RESULTS.md`. Start with `
 `export.py` writes one small JSON file with the finished daily numbers. The page is built from that file, so it needs no server or database.
 
 - `app/lib/air.ts` works out every number quoted in the text, so the words stay true when the data changes.
+- `Rooftop.tsx` and `app/lib/pov.ts` draw the opening view from a rooftop. `app/lib/town.ts` builds the two towns from simple shapes, the same way every time. `MonthWheel.tsx` is the dial: it turns the pointer's angle into a month and takes the shorter way round, so December leads into January of the next year.
 - `Spiral.tsx` and `app/lib/scene.ts` draw the 3D view with Three.js. Time winds outwards, one turn a year, so all the winters line up on one side. `app/lib/spiral.ts` holds the maths that turns a day into a place, and a place back into a day when you point at it.
 - `Calendar.tsx` draws one stripe per day. On a phone a day would be thinner than a pixel, so it draws weeks instead.
 - `Spread.tsx` breaks its line at missing days. Joining across a gap would invent data.
 
 For the flat charts, D3 does the maths (scales and shapes) and React draws the result.
+
+The haze in the rooftop view is worked out, not painted. PM2.5 blocks about 5 m² of light per gram when dry ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9861879/)). I add 40% for damp winter air, which is an assumption. From that, `air.ts` gets how much light is lost per metre, and the distance where a dark object keeps only 5% of its contrast, which is the usual meaning of visibility. At 175 µg/m³ that is about 2.4 km.
+
+**Could you be asked:** how accurate is that distance? It is an estimate. Fog and very humid air can cut it far below this, and the same humidity is used for every month.
 
 All 2,700 columns are one shape drawn many times in a single call (instancing), with the height set on the graphics card by a small shader. Drawing 2,700 separate objects would be much slower.
 
