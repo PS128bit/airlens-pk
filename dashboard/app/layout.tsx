@@ -1,0 +1,15 @@
+import "@fontsource-variable/archivo/wdth.css";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "AirLens PK",
+  description: "How far can we trust the smog numbers for Lahore and Islamabad? Daily PM2.5 since 2019, with every gap shown.",
+};
+
+export const viewport: Viewport = { colorScheme: "light dark" };
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
+}
