@@ -4,6 +4,8 @@ from pathlib import Path
 
 import duckdb
 
+from airlens import weather_effect
+
 DATABASE = "data/airlens.duckdb"
 FOLDER = Path("analysis")
 
@@ -24,6 +26,9 @@ def main():
             answer = db.execute(sql)
             columns = [column[0] for column in answer.description]
             parts += [f"## {question}", to_markdown(columns, answer.fetchall()), f"[Query]({path.name})"]
+        rows, note = weather_effect.answer(db)
+        table = to_markdown(weather_effect.COLUMNS, rows)
+        parts += [f"## {weather_effect.QUESTION}", table, note, "[Code](../airlens/weather_effect.py)"]
     (FOLDER / "RESULTS.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
     print(f"Wrote {FOLDER / 'RESULTS.md'}")
 

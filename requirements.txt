@@ -6,3 +6,4 @@ pyarrow==27.0.0
 pytest==9.2.0
 requests==2.34.2
 ruff==0.17.8
+statsmodels==0.15.0
