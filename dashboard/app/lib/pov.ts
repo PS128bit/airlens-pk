@@ -253,7 +253,7 @@ export function createView(canvas: HTMLCanvasElement, city: City, pm25: number, 
   window.addEventListener("pointermove", aim);
 
   let from = Math.log(pm25), to = from, at = 1;
-  let frame = 0, last = 0, visible = true, dirty = true;
+  let frame = 0, last = 0, visible = true, dirty = true, tilt = -0.045;
 
   function air(level: number) {
     const haze = hazePerMetre(level);
@@ -271,7 +271,8 @@ export function createView(canvas: HTMLCanvasElement, city: City, pm25: number, 
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w < h ? 68 : 52;
+    camera.fov = w < h ? 60 : 52;
+    tilt = w < h ? -0.07 : -0.045; // on a phone the wheel covers the bottom, so look further down
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -293,7 +294,7 @@ export function createView(canvas: HTMLCanvasElement, city: City, pm25: number, 
     look.pitch += (look.wantPitch - look.pitch) * Math.min(dt * 2.5, 1);
     // Standing still is never quite still: breathing, and weight moving from foot to foot.
     camera.position.set(Math.sin(t * 0.43) * 0.022, EYE + Math.sin(t * 1.25) * 0.007, 0);
-    camera.rotation.set(look.pitch - 0.045 + Math.sin(t * 0.61) * 0.0022, look.yaw + Math.sin(t * 0.37) * 0.004, Math.sin(t * 0.29) * 0.0025);
+    camera.rotation.set(look.pitch + tilt + Math.sin(t * 0.61) * 0.0022, look.yaw + Math.sin(t * 0.37) * 0.004, Math.sin(t * 0.29) * 0.0025);
     for (const b of birds) {
       const a = b.phase + t * b.speed;
       b.bird.position.set(b.x + Math.cos(a) * b.radius, b.y + Math.sin(t * 0.3 + b.phase) * 2, b.z + Math.sin(a) * b.radius);
