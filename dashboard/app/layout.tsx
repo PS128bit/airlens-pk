@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://airlens-pk.vercel.app"),
   title: "AirLens PK",
   description: "How far can we trust the smog numbers for Lahore and Islamabad? Daily PM2.5 since 2019, with every gap shown.",
 };
