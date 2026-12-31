@@ -1,28 +1,45 @@
 # airlens-pk
 
-Daily PM2.5 pipeline and dashboard for Lahore and Islamabad, with checks on how reliable each reading is.
+Daily PM2.5 pipeline for Lahore and Islamabad, with checks on how reliable each reading is.
 
-**Status:** in progress. Step 1, profiling the monitors, is under way.
+**Status:** the pipeline works. The dashboard is next.
 
 ## The question
 
-How much can we trust the smog numbers? The US diplomatic monitors in both cities stopped reporting in March 2025, and community monitors took over from late May 2025. This project measures how usable each source is before drawing any conclusions from it.
+How much can we trust the smog numbers? The US diplomatic monitors in both cities stopped reporting in March 2025, and community monitors took over from late May 2025. This project measures how usable each source is before drawing conclusions from it.
 
-## Setup (Windows)
+**[See the results](analysis/RESULTS.md)** · [How the code works](WALKTHROUGH.md)
+
+## How it fits together
+
+1. **Load:** Python copies hourly readings from the OpenAQ archive and weather from Open-Meteo.
+2. **Clean:** dbt and DuckDB label every reading as valid or not, and keep the bad ones for counting.
+3. **Test:** data tests stop the run if something looks wrong.
+4. **Answer:** SQL queries answer five questions.
+5. **Repeat:** GitHub Actions runs it all every day.
+
+## Run it (Windows)
 
 ```
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+
+python -m airlens.load
+python -m airlens.weather
+dbt build --project-dir warehouse --profiles-dir warehouse
+python -m airlens.report
 ```
 
-## Layout
+The first load downloads several years of files and can take a while. Later runs fetch only what is new.
 
-| Folder | Contents |
-| --- | --- |
-| `profiling/` | Scripts that check how usable each monitor is |
-| `data/` | Downloaded files, not stored in git |
+## Limits
 
-## Data
+- The two sources are different instruments in different places, so their numbers are never joined into one trend.
+- Community monitors are low-cost sensors and are not corrected for humidity.
+- "Islamabad" includes nearby Rawalpindi, and has far fewer monitors than Lahore.
+- New readings reach the archive a few days late.
 
-Readings come from [OpenAQ](https://openaq.org), which collects them from the original providers.
+## Credits
+
+Readings: [OpenAQ](https://openaq.org) and the original providers. Weather: [Open-Meteo](https://open-meteo.com), CC BY 4.0, based on ERA5.

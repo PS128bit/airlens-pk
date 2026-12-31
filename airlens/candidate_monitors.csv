@@ -1,0 +1,108 @@
+city,location_id,name,group,lat,lon,first_file,last_file,days_with_files,percent_of_days,median_pm25_hours_in_5_sampled_days,possible_duplicate_of
+Islamabad-Rawalpindi,8634,US Diplomatic Post: Islamabad,US diplomatic,33.7235,73.11822,2019-05-23,2025-03-04,1552,73,24,
+Islamabad-Rawalpindi,4554236,Rawalpindi Women University,community,33.64525,73.06462,2025-05-29,2026-12-05,556,100,24,
+Islamabad-Rawalpindi,4568424,E11/4 Sector Islamabad,community,33.69898,72.98191,2025-05-30,2026-12-05,555,100,24,
+Islamabad-Rawalpindi,4565932,WASA Head Office 1,community,33.60229,73.05601,2025-05-30,2026-12-05,508,92,22,
+Islamabad-Rawalpindi,4579733,WASA 2 (Sufaid tanki),community,33.63863,73.06935,2025-05-31,2026-12-05,496,90,14,6135529
+Islamabad-Rawalpindi,4567363,Public Health Engineering,community,33.63357,73.06145,2025-05-30,2026-12-05,483,87,24,
+Islamabad-Rawalpindi,4565419,Social Welfare Department,community,33.62788,73.09246,2025-05-30,2026-12-05,459,83,24,
+Islamabad-Rawalpindi,4566426,Punjab Food Authority,community,33.63046,73.07297,2025-05-30,2026-12-05,453,82,24,6135510
+Islamabad-Rawalpindi,4567932,PHA Head Office,community,33.60552,73.06114,2025-05-30,2026-12-05,453,82,24,6135474
+Islamabad-Rawalpindi,4608422,Park Road F-8/1 Sector Islamabad,community,33.71026,73.03128,2025-06-03,2026-12-05,450,82,24,
+Islamabad-Rawalpindi,4917341,NASTP,community,33.60792,73.09749,2025-07-02,2026-12-05,438,84,23,6135470
+Islamabad-Rawalpindi,6135310,Bahria Town Phase 2,community,33.5541,73.1214,2025-11-18,2026-12-27,404,100,22,
+Islamabad-Rawalpindi,6135332,Islamabad H11 A,community,33.6457,73.005,2025-11-18,2026-12-27,333,82,24,
+Islamabad-Rawalpindi,6135359,Rawalpindi A GT Road,community,33.5482,73.1017,2025-11-18,2026-12-27,332,82,24,
+Islamabad-Rawalpindi,4616262,District Health Authority,community,33.63331,73.04889,2025-06-04,2026-11-16,324,61,18,
+Islamabad-Rawalpindi,5325356,DC Office Sialkot,community,33.64338,73.06828,2025-08-05,2026-12-05,321,66,24,
+Islamabad-Rawalpindi,6135510,Punjab Food Authority,community,33.63046,73.07297,2025-11-20,2026-12-05,245,64,11,4566426
+Islamabad-Rawalpindi,6135474,PHA Head Office,community,33.60552,73.06114,2025-11-20,2026-12-05,241,63,13,4567932
+Islamabad-Rawalpindi,6135345,house street22 e7,community,33.73178,73.04808,2025-11-18,2026-07-10,235,100,24,
+Islamabad-Rawalpindi,6135529,WASA 2 (Sufaid tanki),community,33.63862,73.06935,2025-11-25,2026-12-05,235,62,16,4579733
+Islamabad-Rawalpindi,6135470,NASTP,community,33.60792,73.09749,2025-11-25,2026-12-05,227,60,18,4917341
+Islamabad-Rawalpindi,6135352,Westridge1,community,33.61097,73.02685,2025-11-18,2026-04-15,149,100,22,
+Islamabad-Rawalpindi,6135514,Fair Finance Pakistan Islamabad,community,33.6347,73.0169,2025-11-18,2026-04-15,77,52,23,
+Islamabad-Rawalpindi,6509912,Gulberg Greens Isb,community,33.60986,73.16332,2026-08-27,2026-12-21,77,66,24,
+Islamabad-Rawalpindi,6135297,Islamabad Station,community,33.72561,73.11602,2025-11-18,2026-02-16,58,64,3,
+Islamabad-Rawalpindi,6509913,Central,community,33.63887,73.20389,2026-08-27,2026-10-08,41,95,24,
+Islamabad-Rawalpindi,6509914,Sensor West,community,33.64018,73.19992,2026-08-27,2026-10-01,31,86,21,
+Islamabad-Rawalpindi,6505270,North,community,33.64388,73.20225,2026-08-25,2026-12-27,18,14,20,
+Lahore,8664,US Diplomatic Post: Lahore,US diplomatic,31.56008,74.33589,2019-05-23,2025-03-04,1909,90,23,
+Lahore,4568423,Model Town,community,31.49168,74.31329,2025-05-30,2026-12-05,550,99,24,
+Lahore,4527173,Learning Alliance Intl. DHA,community,31.52562,74.43608,2025-05-26,2026-12-05,545,97,24,
+Lahore,4527306,FOOT & MOUTH DISEASE RESEARCH CENTRE,community,31.53574,74.43538,2025-05-26,2026-12-04,538,96,24,
+Lahore,4618814,Gulberg III,community,31.50805,74.33754,2025-06-04,2026-11-26,537,99,16,
+Lahore,4757305,Forman Christian College & Chartered University,community,31.52115,74.33395,2025-06-16,2026-11-19,502,96,24,
+Lahore,4700982,Samanabad,community,31.54198,74.29806,2025-06-11,2026-11-24,501,94,23,6135493
+Lahore,4609353,Kahna Hospital,community,31.37102,74.36487,2025-06-03,2026-12-05,492,89,1,
+Lahore,4554729,Sandha Road,community,31.5623,74.3027,2025-05-29,2026-12-05,480,86,24,
+Lahore,4605119,College Road,community,31.4218,74.27484,2025-06-02,2026-11-22,479,89,17,
+Lahore,4555745,Ravi Road,community,31.60288,74.30093,2025-05-29,2026-11-25,438,80,9,
+Lahore,4698865,Cantonment,community,31.53942,74.41379,2025-06-11,2026-11-22,435,82,22,
+Lahore,4527035,Civil Secretariat,community,31.56594,74.29936,2025-05-26,2026-12-05,408,73,24,
+Lahore,6135295,Pakistan Engineering Services (Pvt) Ltd.,community,31.4671,74.4169,2025-11-18,2026-12-27,405,100,24,
+Lahore,6135306,Askari 10,community,31.5353,74.4172,2025-11-18,2026-12-27,404,100,24,
+Lahore,6135319,Revenue Employees Coop Housing Society,community,31.4485,74.288,2025-11-18,2026-12-27,404,100,22,
+Lahore,6135330,University of Central Punjab,community,31.4469,74.2677,2025-11-18,2026-12-27,402,99,23,
+Lahore,6135357,VTS,community,31.5083,74.321,2025-11-18,2026-12-27,402,99,22,
+Lahore,6135351,Hiking & Mountaineering Club GCU Lahore,community,31.5741,74.308,2025-11-18,2026-12-27,400,99,19,
+Lahore,6135329,LAS Lahore,community,31.5466,74.3538,2025-11-18,2026-12-27,398,98,23,
+Lahore,5371017,Thokar Niaz Baig,community,31.47314,74.23982,2025-08-09,2026-12-05,396,82,24,
+Lahore,6135328,Honda Gateway,community,31.4515,74.2098,2025-11-18,2026-12-27,394,97,19,
+Lahore,6135309,Scarsdale International School,community,31.4637,74.3749,2025-11-18,2026-12-27,385,95,24,
+Lahore,6135349,Diamond Paint industries PVT LTD.,community,31.4598,74.329,2025-11-18,2026-12-07,385,100,22,
+Lahore,6135313,Ghazi Road Interchange,community,31.4894,74.41767,2025-11-18,2026-12-27,383,95,22,
+Lahore,6135336,Syed Maratib Ali Road,community,31.52877,74.34544,2025-11-18,2026-12-27,382,94,23,
+Lahore,6135348,HC - Askari 10,community,31.5307,74.4115,2025-11-18,2026-12-27,382,94,23,
+Lahore,4699919,Pak Arab,community,31.41839,74.34528,2025-09-19,2026-12-05,370,84,24,
+Lahore,6135299,Yani Home,community,31.4788,74.4726,2025-11-18,2026-11-23,370,100,23,
+Lahore,6135457,GENERATION Pvt ltd,community,31.4081,74.3584,2025-11-19,2026-12-27,344,85,23,
+Lahore,6135340,Tufail Road near Rahat Bakery,community,31.5298,74.3776,2025-11-18,2026-12-27,332,82,22,
+Lahore,6135324,Shadman Market B LHE,community,31.5406,74.331,2025-11-18,2026-12-27,327,81,23,
+Lahore,6135350,NPPMCL,community,31.5182,74.3508,2025-11-18,2026-10-15,326,98,23,
+Lahore,4557686,Shalimar Town,community,31.57429,74.4479,2025-05-29,2026-11-25,322,59,7,
+Lahore,6135377,Johar Town B LHE,community,31.47,74.2611,2025-11-18,2026-12-27,313,77,23,
+Lahore,6135360,Allama Iqbal Town B LHE,community,31.5169,74.2849,2025-11-18,2026-12-14,309,79,17,
+Lahore,6135320,Model Town A LHE,community,31.4784,74.3238,2025-11-18,2026-12-27,305,75,23,
+Lahore,6135289,Bedian Thethar Rd LHE,community,31.4139,74.4581,2025-11-18,2026-12-27,304,75,23,
+Lahore,6135326,Ferozepur Rd A LHE,community,31.4766,74.344,2025-11-18,2026-12-27,301,74,23,
+Lahore,6135323,Gurumangat Rd B LHE,community,31.5047,74.358,2025-11-18,2026-12-26,297,74,22,
+Lahore,6135353,The University of Lahore,community,31.3912,74.2414,2025-11-18,2026-12-27,284,70,24,
+Lahore,6135368,FF Pakistan - 1,community,31.4551,74.437,2025-11-18,2026-08-26,282,100,23,
+Lahore,6135364,CERP Office,community,31.5236,74.3524,2025-11-18,2026-12-27,275,68,22,
+Lahore,6135493,Samanabad,community,31.54198,74.29806,2025-11-20,2026-11-24,274,74,16,4700982
+Lahore,6135421,Model Town B LHE,community,31.4824,74.308,2025-11-19,2026-12-27,273,68,10,
+Lahore,6318826,Model Town Link Rd B LHE,community,31.4638,74.3154,2026-04-23,2026-12-27,249,100,22,
+Lahore,6135301,Grand Charter School,community,31.4721,74.3192,2025-11-18,2026-08-05,241,92,23,
+Lahore,6318816,Burki Rd Paragon B LHE,community,31.5332,74.4504,2026-04-23,2026-12-27,239,96,23,6135370
+Lahore,6236626,Bahria Town,community,31.37852,74.18394,2026-02-11,2026-12-05,233,78,24,
+Lahore,6135356,W.R,community,31.4761,74.405,2025-11-18,2026-12-27,230,57,23,
+Lahore,6135366,Phase8-DHA,community,31.52903,74.43813,2025-11-18,2026-08-08,226,86,21,
+Lahore,4535267,Gajju Matta (Kahna),community,31.37738,74.35057,2025-05-27,2026-11-19,222,41,18,
+Lahore,6135344,Kickstart MM Alam,community,31.5051,74.3486,2025-11-18,2026-12-27,220,54,23,
+Lahore,4566427,Johar Town,community,31.46006,74.28067,2025-05-30,2026-01-08,218,97,0,6552049 6552051
+Lahore,6346783,Bahria Town B LHE,community,31.37,74.1702,2026-05-13,2026-12-27,206,90,24,
+Lahore,6135318,WWF-PAKISTAN,community,31.4853,74.3415,2025-11-18,2026-12-21,203,51,22,
+Lahore,6135333,Trinity School Lahore,community,31.4746,74.2786,2025-11-18,2026-12-27,199,49,22,
+Lahore,6346781,Icchra Maqbool Rd LHE,community,31.5274,74.3113,2026-05-13,2026-12-27,177,77,22,
+Lahore,6135458,Valancia Town Lahore,community,31.4096,74.2617,2025-11-25,2026-12-27,176,44,23,
+Lahore,6135343,Powerzone head office,community,31.393,74.2408,2025-11-18,2026-04-27,152,94,21,
+Lahore,6346785,Tajpura,community,31.5584,74.3998,2026-05-13,2026-12-27,148,65,22,
+Lahore,6318842,Muslim Town LHE B,community,31.5123,74.3074,2026-04-23,2026-12-27,145,58,23,
+Lahore,6135533,University of Management and Technology,community,31.4515,74.2943,2025-12-08,2026-12-27,142,37,24,
+Lahore,6318817,DHA Phase 6 B LHE,community,31.4698,74.4471,2026-04-23,2026-12-15,127,54,8,
+Lahore,6551847,Aga Khan University City Campus,community,31.57003,74.3287,2026-10-29,2026-12-06,39,100,24,
+Lahore,6551600,QIE EMERGENCY SERVICE CENTER,community,31.44093,74.32252,2026-10-20,2026-11-26,34,89,24,
+Lahore,6135370,Burki Rd B LHE,community,31.5332,74.4504,2025-11-18,2026-04-14,31,21,15,6318816
+Lahore,6551611,QIE Indus Plus Pvt. Ltd.,community,31.45346,74.3265,2026-10-21,2026-11-19,30,100,24,
+Lahore,6135316,FF Pakistan,community,31.4714,74.2879,2025-11-18,2026-03-04,24,22,7,
+Lahore,6318813,Upper Mall Road LHR,community,31.5418,74.3541,2026-04-23,2026-05-06,14,100,23,
+Lahore,6551896,SAMA^Verte-1,community,31.47121,74.3651,2026-11-03,2026-11-12,9,90,24,
+Lahore,6552049,Johar Town,community,31.46011,74.28081,2026-11-13,2026-12-02,7,35,24,4566427 6552051
+Lahore,6552051,NOVATEX Industry,community,31.46011,74.28081,2026-11-13,2026-11-19,7,100,24,4566427 6552049
+Lahore,6551924,Hunza - SAMA^Verte-2,community,31.51283,74.37256,2026-11-05,2026-11-06,2,100,3.0,
+Lahore,6472254,Rehmanpura,community,31.52367,74.31944,2026-08-03,2026-08-03,1,100,4,
+Lahore,6551671,service 1,community,31.56238,74.33362,2026-10-26,2026-10-26,1,100,1,6551674 6551675 6551676
+Lahore,6551674,welkin,community,31.56237,74.33361,2026-10-26,2026-10-26,1,100,1,6551671 6551675 6551676
+Lahore,6551675,d83bda1b7edc,community,31.56237,74.33356,2026-10-26,2026-10-26,1,100,1,6551671 6551674 6551676
+Lahore,6551676,welkinhitech.com,community,31.56237,74.33361,2026-10-26,2026-10-26,1,100,1,6551671 6551674 6551675

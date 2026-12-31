@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: files
+    description: Parquet files written by the Python loaders.
+    tables:
+      - name: readings
+        description: Hourly PM2.5 exactly as OpenAQ published it, bad values included.
+        config:
+          meta: {external_location: "read_parquet('data/raw/*.parquet')"}
+      - name: weather
+        description: Hourly ERA5 weather from Open-Meteo, one point per city.
+        config:
+          meta: {external_location: "read_parquet('data/weather/*.parquet')"}
