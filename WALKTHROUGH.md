@@ -47,7 +47,19 @@ Five SQL files, one question each, with the answers in `RESULTS.md`. Start with 
 
 **Could you be asked:** why `RANGE BETWEEN INTERVAL 6 DAYS` and not `ROWS BETWEEN 6 PRECEDING`? Days are missing. `ROWS` would reach back past the gap and call 10 days a week.
 
-## 8. The daily run: `.github/workflows/pipeline.yml`
+## 8. The dashboard: `airlens/export.py` and `dashboard/`
+
+`export.py` writes one small JSON file with the finished daily numbers. The page is built from that file, so it needs no server or database.
+
+- `app/lib/air.ts` works out every number quoted in the text, so the words stay true when the data changes.
+- `Calendar.tsx` draws one stripe per day. On a phone a day would be thinner than a pixel, so it draws weeks instead.
+- `Spread.tsx` breaks its line at missing days. Joining across a gap would invent data.
+
+D3 does the maths (scales and shapes) and React draws the result.
+
+**Could you be asked:** why show the gaps so clearly? They are the finding. Hiding them would make the record look better than it is.
+
+## 9. The daily run: `.github/workflows/pipeline.yml`
 
 GitHub runs everything each morning at 08:17 Pakistan time and saves the new results. If any step or data test fails, the run stops and GitHub emails you.
 
