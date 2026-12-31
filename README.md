@@ -2,13 +2,21 @@
 
 Daily PM2.5 pipeline for Lahore and Islamabad, with checks on how reliable each reading is.
 
-**Status:** the pipeline and dashboard work. The weather study and forecast are next.
+**Status:** the pipeline, dashboard and weather study work. A forecast is next.
 
 ## The question
 
 How much can we trust the smog numbers? The US diplomatic monitors in both cities stopped reporting in March 2025, and community monitors took over from late May 2025. This project measures how usable each source is before drawing conclusions from it.
 
 **[See the results](analysis/RESULTS.md)** · [How the code works](WALKTHROUGH.md)
+
+## Does the weather explain the smog?
+
+Partly. In the smog months (October to February), a day with wind 5 km/h faster than another day of the same month has about 20 to 40% less PM2.5. This holds in both cities and for both kinds of monitor, and is the clearest effect.
+
+Rain goes with about 20% less in the longer US record. In the community record the direction is the same but there are too few rainy days to be sure. Temperature and humidity show no steady pattern.
+
+Wind, rain, temperature and humidity together go with only 10 to 31% of the day-to-day swings. This is a pattern, not proof of cause.
 
 ## How it fits together
 

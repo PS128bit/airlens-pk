@@ -43,7 +43,7 @@ Each file in `warehouse/tests/` is a query for rows that should not exist. If it
 
 ## 7. Questions: `analysis/`
 
-Five SQL files, one question each, with the answers in `RESULTS.md`. Start with `2_worst_weeks.sql`, which uses a CTE, a 7-day window and `QUALIFY` together.
+Six SQL files, one question each, with the answers in `RESULTS.md`. Start with `2_worst_weeks.sql`, which uses a CTE, a 7-day window and `QUALIFY` together.
 
 **Could you be asked:** why `RANGE BETWEEN INTERVAL 6 DAYS` and not `ROWS BETWEEN 6 PRECEDING`? Days are missing. `ROWS` would reach back past the gap and call 10 days a week.
 
@@ -67,3 +67,15 @@ Two safety choices are worth knowing:
 
 - **Exact versions:** each `uses:` line names one exact commit of a GitHub action, so nobody can change what runs by moving a version tag.
 - **Least access:** the job that runs the pipeline can only read the repository. A separate small job saves the results, and it never runs for a pull request.
+
+## 10. The weather study: `airlens/weather_effect.py`
+
+Winter is both cold and smoggy. A plain comparison would say that cold causes smog, when much of it is simply the season. So each day is compared only with other days of the same month and year: every value has its month's average subtracted first.
+
+What is left goes into a regression, which estimates the effect of wind, rain, temperature and humidity at the same time. PM2.5 is logged, so the answers are percentages.
+
+- **Likely range:** the 95% interval. If it runs from below zero to above zero, the data cannot tell which way the effect goes.
+- **Neighbouring days:** smog lingers, so ten days in a row are not ten separate pieces of evidence. The ranges allow for days up to a week apart being linked. Ignoring that would make them look too certain.
+- **The test:** it makes up data with effects we already know and checks that the code finds them.
+
+**Could you be asked:** does this prove wind clears the smog? No. It fits that idea, but things we did not measure, such as how low the warm air layer sits, change along with the wind. The weather is also one modelled point per city, not a reading at each monitor.
