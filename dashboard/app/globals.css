@@ -166,8 +166,8 @@ footer p { margin-top: 28px; }
   .over { grid-template: auto auto 1fr / minmax(0, 1fr); padding-bottom: 36px; }
   .scene-text { align-self: start; margin-top: 22px; }
   .scene-text h1 { font-size: 30px; }
-  .wheel { justify-self: center; width: min(100%, 330px); }
-  .pov::after { background: linear-gradient(0deg, var(--bg), transparent 12%), linear-gradient(180deg, rgb(16 11 20 / .78), rgb(16 11 20 / .5) 34%, transparent 56%); }
+  .wheel { justify-self: center; width: min(100%, 290px); }
+  .pov::after { background: linear-gradient(0deg, var(--bg), transparent 12%), linear-gradient(180deg, rgb(16 11 20 / .7), rgb(16 11 20 / .56) 32%, transparent 43%); }
 }
 @media (max-width: 600px) {
   .stage { height: 350px; }
