@@ -24,7 +24,7 @@ Wind, rain, temperature and humidity together go with only 10 to 31% of the day-
 2. **Clean:** dbt and DuckDB label every reading as valid or not, and keep the bad ones for counting.
 3. **Test:** data tests stop the run if something looks wrong.
 4. **Answer:** SQL queries answer five questions.
-5. **Show:** a Next.js and D3 dashboard in `dashboard/`.
+5. **Show:** a Next.js dashboard with Three.js and D3 in `dashboard/`.
 6. **Repeat:** GitHub Actions runs it all every day.
 
 ## Run it (Windows)

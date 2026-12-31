@@ -1,47 +1,75 @@
 "use client";
 import { max } from "d3-array";
 import { scaleLinear } from "d3-scale";
+import { useState } from "react";
 import { cityComparison } from "../lib/air";
+import { Tip } from "./Tip";
 import { useWidth } from "./useWidth";
 
-const ROW = 34;
-const TOP = 24;
+const TALL = 280;
+
+/** One solid tower: a front, a side and a roof. */
+function Tower({ x, base, height, width, name }: { x: number; base: number; height: number; width: number; name: string }) {
+  const lean = width * 0.42, up = width * 0.3, top = base - height;
+  return (
+    <g className={name}>
+      <path d={`M${x} ${base}V${top}h${width}V${base}z`} className="front" />
+      <path d={`M${x + width} ${base}V${top}l${lean} ${-up}V${base - up}z`} className="side" />
+      <path d={`M${x} ${top}l${lean} ${-up}h${width}l${-lean} ${up}z`} className="roof" />
+    </g>
+  );
+}
 
 export function Compare() {
   const rows = cityComparison();
   const [box, width] = useWidth(1100);
-  const x = scaleLinear([0, max(rows, (r) => Math.max(r.Lahore, r.Islamabad)) ?? 1], [48, width - 44]).nice();
+  const [at, setAt] = useState<number | null>(null);
+  const perLine = width < 700 ? 6 : 12; // two lines of six months on a phone
+  const slot = width / perLine;
+  const tower = Math.min(slot * 0.31, 30);
+  const tall = perLine === 6 ? 190 : TALL;
+  const line = tall + 74;
+  const y = scaleLinear([0, max(rows, (r) => Math.max(r.Lahore, r.Islamabad)) ?? 1], [0, tall]);
+  const spot = (i: number) => ({ x: (i % perLine) * slot, base: Math.floor(i / perLine) * line + tall + 40 });
+
   return (
     <figure>
-      <div ref={box} className="chart">
-        <svg width={width} height={TOP + ROW * rows.length} role="img" aria-label="Average PM2.5 by month in Lahore and Islamabad">
-          {x.ticks(width < 600 ? 4 : 6).map((t) => (
-            <g key={t}>
-              <line x1={x(t)} x2={x(t)} y1={TOP - 4} y2={TOP + ROW * rows.length} className="grid" />
-              <text x={x(t)} y={12} textAnchor="middle" className="tick">{t}</text>
-            </g>
-          ))}
+      <div ref={box} className="chart" onPointerLeave={() => setAt(null)}>
+        <svg width={width} height={line * (rows.length / perLine)} role="img" aria-label="Average PM2.5 by month in Lahore and Islamabad">
+          <defs>
+            {["lhr", "isb"].map((c) => (
+              <linearGradient key={c} id={`tower-${c}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" className={`${c}-top`} /><stop offset="1" className={`${c}-foot`} />
+              </linearGradient>
+            ))}
+          </defs>
           {rows.map((r, i) => {
-            const y = TOP + ROW * (i + 0.5);
+            const { x, base } = spot(i);
+            const left = x + (slot - tower * 2.75) / 2;
             return (
-              <g key={r.month} className="pair">
-                <title>{`${r.month}: Lahore ${r.Lahore}, Islamabad ${r.Islamabad} µg/m³ over ${r.days} shared days`}</title>
-                <rect x={0} y={y - ROW / 2} width={width} height={ROW} fill="transparent" />
-                <text x={0} y={y + 4} className="rowname">{r.month}</text>
-                <line x1={x(r.Islamabad)} x2={x(r.Lahore)} y1={y} y2={y} className="link" />
-                <circle cx={x(r.Islamabad)} cy={y} r={6} className="isb" />
-                <circle cx={x(r.Lahore)} cy={y} r={6} className="lhr" />
-                <text x={x(Math.min(r.Lahore, r.Islamabad)) - 12} y={y + 4} textAnchor="end" className="value">{Math.min(r.Lahore, r.Islamabad)}</text>
-                <text x={x(Math.max(r.Lahore, r.Islamabad)) + 12} y={y + 4} className="value">{Math.max(r.Lahore, r.Islamabad)}</text>
+              <g key={r.month} className={at === null || at === i ? "pair" : "pair faded"} onPointerEnter={() => setAt(i)}>
+                <rect x={x} y={base - tall - 40} width={slot} height={line} fill="transparent" />
+                <Tower x={left} base={base} height={y(r.Lahore)} width={tower} name="lhr" />
+                <Tower x={left + tower * 1.33} base={base} height={y(r.Islamabad)} width={tower} name="isb" />
+                <text x={left + tower * 0.7} y={base - y(r.Lahore) - tower * 0.3 - 8} textAnchor="middle" className="value">{r.Lahore}</text>
+                <text x={x + slot / 2} y={base + 24} textAnchor="middle" className="rowname">{r.month}</text>
               </g>
             );
           })}
         </svg>
+        {at !== null && (
+          <Tip x={spot(at).x + slot / 2} y={spot(at).base - y(rows[at].Lahore) - 24} width={width}>
+            <strong>{rows[at].month}</strong>
+            <span>Lahore {rows[at].Lahore} µg/m³</span>
+            <span>Islamabad {rows[at].Islamabad} µg/m³</span>
+            <span>{rows[at].days} shared days</span>
+          </Tip>
+        )}
       </div>
       <figcaption className="legend">
         <span>Average PM2.5, µg/m³</span>
-        <span><i className="key-isb" />Islamabad</span>
         <span><i className="key-lhr" />Lahore</span>
+        <span><i className="key-isb" />Islamabad</span>
       </figcaption>
     </figure>
   );
