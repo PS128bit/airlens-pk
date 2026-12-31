@@ -1,0 +1,7 @@
+airlens:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/airlens.duckdb
+      threads: 4
