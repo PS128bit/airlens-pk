@@ -4,6 +4,7 @@ Weather data by Open-Meteo.com (CC BY 4.0), based on ERA5. Free for non-commerci
 Safe to run again: only years that can still change are requested again.
 """
 
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -17,6 +18,8 @@ VARIABLES = ["temperature_2m", "relative_humidity_2m", "precipitation", "wind_sp
 WEATHER = Path("data/weather")
 FIRST_YEAR = 2019
 DELAY_DAYS = 6  # ERA5 arrives about five days late
+PAUSE_SECONDS = 5  # a free, shared service: spread the requests out
+ATTEMPTS = 7  # it can stop answering for a minute or two, so be patient
 
 
 def parse(payload, city):
@@ -45,9 +48,10 @@ def main():
                 "hourly": ",".join(VARIABLES),
                 "timezone": "Asia/Karachi",
             }
-            table = parse(get(URL, params).json(), city)
+            table = parse(get(URL, params, attempts=ATTEMPTS).json(), city)
             table.to_parquet(target, index=False)
             print(f"{city} {year}: {len(table)} hours", flush=True)
+            time.sleep(PAUSE_SECONDS)
 
 
 if __name__ == "__main__":
