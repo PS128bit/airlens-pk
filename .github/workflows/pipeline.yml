@@ -7,7 +7,7 @@ on:
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pipeline-${{ github.ref }}
@@ -49,8 +49,25 @@ jobs:
           python -m airlens.report
           cat analysis/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: analysis/RESULTS.md
+
+  # Separate job, so pull requests never get permission to change the repository.
+  save:
+    needs: run
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: results
+          path: analysis
       - name: Save the results
-        if: github.event_name != 'pull_request'
         run: |
           git config user.name "Muhammad Anas"
           git config user.email "188847436+PS128bit@users.noreply.github.com"
