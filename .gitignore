@@ -11,3 +11,9 @@ data/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# dbt
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/
