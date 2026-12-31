@@ -30,18 +30,26 @@ jobs:
           pytest -q
 
       # The archive is the source of truth. The cache only saves downloading it again.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             data/raw
             data/weather
-          key: data-${{ github.run_id }}
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: data-
 
       - name: Load readings
         run: python -m airlens.load
       - name: Load weather
         run: python -m airlens.weather
+      # Save what was downloaded even if a later step failed, so a retry is quick.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always()
+        with:
+          path: |
+            data/raw
+            data/weather
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build and test the tables
         run: dbt build --project-dir warehouse --profiles-dir warehouse
       - name: Answer the questions

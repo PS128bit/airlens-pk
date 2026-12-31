@@ -13,7 +13,7 @@ XML_NAMESPACE = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 
 
 def get(url, params=None, attempts=4):
-    """GET with retries. Waits 1, 2 then 4 seconds; a 4xx other than 429 fails at once."""
+    """GET with retries, waiting 1, 2, 4... seconds. A 4xx other than 429 fails at once."""
     for attempt in range(attempts):
         try:
             response = requests.get(url, params=params, timeout=30)
