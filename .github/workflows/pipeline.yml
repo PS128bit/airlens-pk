@@ -59,10 +59,10 @@ jobs:
           python -m airlens.report
           python -m airlens.export
           cat analysis/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
-          # Also show the weather answers as a note on the run, readable without opening files.
-          note=$(sed -n '/dry, rainy/,$p' analysis/RESULTS.md)
+          # Also show the weather and forecast answers as a note on the run, readable without opening files.
+          note=$(sed -n '/when the weather changes/,$p' analysis/RESULTS.md)
           note=${note//'%'/'%25'}
-          echo "::notice title=Weather study::${note//$'\n'/'%0A'}"
+          echo "::notice title=Weather and forecast::${note//$'\n'/'%0A'}"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
