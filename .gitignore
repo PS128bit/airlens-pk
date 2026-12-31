@@ -1,0 +1,13 @@
+# Downloaded readings and databases stay out of git
+data/
+*.duckdb
+*.duckdb.wal
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
