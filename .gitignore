@@ -1,5 +1,5 @@
 # Downloaded readings and databases stay out of git
-data/
+/data/
 *.duckdb
 *.duckdb.wal
 
