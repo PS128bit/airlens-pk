@@ -38,7 +38,7 @@ export function Dashboard() {
           </div>
           <h1>How much can we trust {city}’s smog numbers?</h1>
           <p className="lead">
-            Every stripe is one day of PM2.5, the fine dust that reaches deep into the lungs. The heavy bands every winter are the smog.
+            Every stripe is one day of PM2.5, the fine dust that reaches deep into the lungs, or one week on a small screen. The heavy bands every winter are the smog.
             The gaps are days when no monitor gave a usable reading.
           </p>
           <Calendar city={city} />
