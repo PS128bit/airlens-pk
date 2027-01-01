@@ -10,6 +10,17 @@ How much can we trust the smog numbers? The US diplomatic monitors in both citie
 
 **[See the results](analysis/RESULTS.md)** · [How the code works](WALKTHROUGH.md)
 
+## The SQL, if you only read four files
+
+| Query | What it works out | What it uses |
+| --- | --- | --- |
+| [Clean the readings](warehouse/models/staging/stg_readings.sql) | Which of about 600,000 hourly readings can be trusted, including sensors stuck on one value | CTEs, window functions, gaps and islands |
+| [Worst week of each year](analysis/2_worst_weeks.sql) | Lahore's worst 7 days on the US monitor averaged 479 µg/m³, ending 12 November 2024 | 7-day `RANGE` window, `ROW_NUMBER`, `QUALIFY` |
+| [Lahore against Islamabad](analysis/3_lahore_vs_islamabad.sql) | How many times dirtier Lahore is, using only days when both cities have data | Self-join, grouping |
+| [Calm, windy, wet and dry days](analysis/6_weather_days.sql) | How PM2.5 differs between the calmest and windiest third of smog-season days | Join, `NTILE`, filtered medians |
+
+The tables are built with dbt, and [data tests](warehouse/tests) stop the daily run if a day is counted twice or the source changes its units. The dialect is DuckDB.
+
 ## Does the weather explain the smog?
 
 Partly. In the smog months (October to February), a day with wind 5 km/h faster than another day of the same month has about 20 to 40% less PM2.5. This holds in both cities and for both kinds of monitor, and is the clearest effect.
@@ -20,7 +31,7 @@ Wind, rain, temperature and humidity together go with only 10 to 31% of the day-
 
 ## Can today predict tomorrow?
 
-Only slightly better than guessing that tomorrow will be the same as today. Tested on past days it had never seen, the model's average miss was 5 to 11% smaller than that guess in seven of eight comparisons. In the eighth, Islamabad's community monitors in the smog months, it was 13% worse, with little more than one earlier winter to learn from.
+Only slightly better than guessing that tomorrow will be the same as today. Tested on past days it had never seen, the model's average miss was up to 11% smaller than that guess in seven of eight comparisons. In the eighth, Islamabad's community monitors in the smog months, it was about 12% worse, with little more than one earlier winter to learn from.
 
 Smog lingers, so "same as today" is hard to beat. This is a test on past days and not a live forecast, because readings and weather reach their archives several days late.
 
