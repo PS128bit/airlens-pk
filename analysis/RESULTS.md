@@ -122,9 +122,9 @@ Readings from 2019-05-23 to 2026-12-28.
 
 | city | source_group | days | rainy_days | dry | rainy | calm | windy |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Islamabad | community | 236 | 37 | 91 | 69 | 121 | 78 |
+| Islamabad | community | 237 | 38 | 91 | 69 | 121 | 77 |
 | Islamabad | us_diplomatic | 532 | 96 | 70 | 50 | 88 | 57 |
-| Lahore | community | 236 | 28 | 176 | 94 | 207 | 123 |
+| Lahore | community | 237 | 29 | 176 | 96 | 207 | 124 |
 | Lahore | us_diplomatic | 685 | 71 | 200 | 134 | 260 | 138 |
 
 [Query](6_weather_days.sql)
@@ -133,23 +133,40 @@ Readings from 2019-05-23 to 2026-12-28.
 
 | city | source_group | days | change | pm25_percent | likely_range |
 | --- | --- | --- | --- | --- | --- |
-| Islamabad | community | 236 | wind 5 km/h faster | -31% | -38% to -23% |
-| Islamabad | community | 236 | 1 mm of rain or more | -4% | -16% to +10% |
-| Islamabad | community | 236 | 5 °C warmer | -5% | -18% to +9% |
-| Islamabad | community | 236 | humidity 10 points higher | -2% | -8% to +4% |
+| Islamabad | community | 237 | wind 5 km/h faster | -31% | -38% to -24% |
+| Islamabad | community | 237 | 1 mm of rain or more | -4% | -16% to +10% |
+| Islamabad | community | 237 | 5 °C warmer | -6% | -19% to +8% |
+| Islamabad | community | 237 | humidity 10 points higher | -3% | -9% to +3% |
 | Islamabad | us_diplomatic | 532 | wind 5 km/h faster | -22% | -27% to -17% |
 | Islamabad | us_diplomatic | 532 | 1 mm of rain or more | -18% | -26% to -10% |
 | Islamabad | us_diplomatic | 532 | 5 °C warmer | -6% | -15% to +4% |
 | Islamabad | us_diplomatic | 532 | humidity 10 points higher | -6% | -9% to -2% |
-| Lahore | community | 236 | wind 5 km/h faster | -42% | -51% to -32% |
-| Lahore | community | 236 | 1 mm of rain or more | -12% | -27% to +8% |
-| Lahore | community | 236 | 5 °C warmer | +11% | -4% to +29% |
-| Lahore | community | 236 | humidity 10 points higher | +5% | -4% to +16% |
+| Lahore | community | 237 | wind 5 km/h faster | -42% | -51% to -32% |
+| Lahore | community | 237 | 1 mm of rain or more | -10% | -26% to +9% |
+| Lahore | community | 237 | 5 °C warmer | +11% | -4% to +29% |
+| Lahore | community | 237 | humidity 10 points higher | +5% | -4% to +16% |
 | Lahore | us_diplomatic | 685 | wind 5 km/h faster | -24% | -36% to -10% |
 | Lahore | us_diplomatic | 685 | 1 mm of rain or more | -20% | -30% to -9% |
 | Lahore | us_diplomatic | 685 | 5 °C warmer | +15% | -7% to +42% |
 | Lahore | us_diplomatic | 685 | humidity 10 points higher | +3% | -4% to +10% |
 
-Share of the day-to-day swings that goes with these four: Islamabad community: 25%, Islamabad us_diplomatic: 20%, Lahore community: 31%, Lahore us_diplomatic: 10%.
+Share of the day-to-day swings that goes with these four: Islamabad community: 26%, Islamabad us_diplomatic: 20%, Lahore community: 31%, Lahore us_diplomatic: 10%.
 
 [Code](../airlens/weather_effect.py)
+
+## How well can today's readings and weather predict tomorrow's PM2.5?
+
+| city | source_group | days_tested | period | same_as_today_error | model_error | improvement |
+| --- | --- | --- | --- | --- | --- | --- |
+| Islamabad | community | 146 | October to February | 14.3 | 16.0 | -12% |
+| Islamabad | community | 214 | rest of year | 6.6 | 6.2 | +5% |
+| Islamabad | us_diplomatic | 357 | October to February | 15.1 | 14.0 | +8% |
+| Islamabad | us_diplomatic | 500 | rest of year | 6.4 | 5.8 | +10% |
+| Lahore | community | 146 | October to February | 29.0 | 27.9 | +4% |
+| Lahore | community | 214 | rest of year | 13.6 | 12.1 | +11% |
+| Lahore | us_diplomatic | 504 | October to February | 49.6 | 46.3 | +7% |
+| Lahore | us_diplomatic | 511 | rest of year | 18.4 | 16.4 | +11% |
+
+Errors are the average miss in µg/m³. The simple guess is that tomorrow will be the same as today.
+
+[Code](../airlens/forecast.py)
